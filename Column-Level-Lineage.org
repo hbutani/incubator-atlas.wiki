@@ -28,7 +28,7 @@ create table t2 as
 #+end_example
 
 The Lineage is captured as:
-[[file:./simpleCTAS.png]]
+[[https://raw.github.com/wiki/hbutani/incubator-atlas/simpleCTAS.png]]
 
 *** A CTAS on a nested SQL
 For the following sql:
