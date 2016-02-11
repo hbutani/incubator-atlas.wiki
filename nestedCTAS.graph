@@ -1,0 +1,50 @@
+digraph {
+
+  t1[label="Table\nT1" shape="box"]
+  t2[label="Table\nT2" shape="box"]
+
+  t1id[label="id" shape="diamond"]
+  t1name[label="name" shape="diamond"]
+  t2id[label="id" shape="diamond"]
+  t2name[label="name" shape="diamond"]
+  t2count[label="idCount" shape="diamond"]
+  t2min[label="idMin" shape="diamond"]
+
+  hiveProcess[label="ctas\nsql"]
+  clid[label="lineage"]
+  clname[label="lineage"]
+  clcount[label="lineage"]
+  clmin[label="lineage"]
+
+
+  t1 -> t1id  [ dir="none"]
+  t1 -> t1name  [ dir="none"]
+  t2 -> t2id  [ dir="none"]
+  t2 -> t2name  [ dir="none"]
+  t2 -> t2count  [ dir="none"]
+  t2 -> t2min  [ dir="none"]
+
+  hiveProcess -> t1 [label="inputs"]
+  hiveProcess -> t2 [label="output"]
+
+  clid -> t1id [label="inputs"]
+  clid -> t2id [label="output"]
+
+  clname -> t1name [label="inputs"]
+  clname -> t2name [label="output"]
+
+  clcount -> t1 [label="inputs"]
+  clcount -> t2count [label="output"]
+
+  clmin -> t1id [label="inputs"]
+  clmin -> t2min [label="output"]
+
+  clid -> hiveProcess [style="dotted"]
+  clname -> hiveProcess [style="dotted"]
+  clcount -> hiveProcess [style="dotted"]
+  clmin -> hiveProcess [style="dotted"]
+
+  {rank=max clid}
+  {rank=same clid clname, clcount, clmin}
+
+}
