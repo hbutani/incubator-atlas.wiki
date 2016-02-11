@@ -28,6 +28,7 @@ create table t2 as
 #+end_example
 
 The Lineage is captured as:
+
 [[https://raw.github.com/wiki/hbutani/incubator-atlas/simpleCTAS.png]]
 
 *** A CTAS on a nested SQL
@@ -44,7 +45,8 @@ create table t2 as
 #+end_example
 
 The Lineage is captured as:
-[[file:./nestedCTAS.png]]
+
+[[https://raw.github.com/wiki/hbutani/incubator-atlas/nestedCTAS.png]]
 
 - the ColumnLineage for /idCount/ links to the Table /T1/ as input.
 
